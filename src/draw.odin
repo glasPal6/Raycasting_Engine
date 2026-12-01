@@ -34,6 +34,7 @@ draw_game :: proc(level_map: [][]int) {
 
 		// Dist to wall and wall height
 		dist_to_wall := math.sqrt(math.pow(player.x - ray.x, 2) + math.pow(player.y - ray.y, 2))
+		dist_to_wall = dist_to_wall * math.cos((rayAngle - player.orientation) * math.RAD_PER_DEG)
 		wall_height := WINDOW_HEIGHT / dist_to_wall
 
 		// Draw the wall
