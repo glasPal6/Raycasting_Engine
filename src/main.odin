@@ -9,6 +9,35 @@ main :: proc() {
 	rl.SetTargetFPS(60)
 	rl.SetExitKey(rl.KeyboardKey.KEY_NULL)
 
+	// MAP
+	// TODO: Load at runtime
+	level_map := [][]int {
+		{1, 1, 1, 1, 1, 1, 1, 1, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 1, 1, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 0, 0, 0, 0, 0, 0, 0, 1},
+		{1, 1, 1, 1, 1, 1, 1, 1, 1},
+	}
+	// level_map := [][]int {
+	// 	{1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+	// 	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+	// 	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+	// 	{1, 0, 0, 1, 1, 0, 1, 0, 0, 1},
+	// 	{1, 0, 0, 1, 0, 0, 1, 0, 0, 1},
+	// 	{1, 0, 0, 1, 0, 0, 1, 0, 0, 1},
+	// 	{1, 0, 0, 1, 0, 1, 1, 0, 0, 1},
+	// 	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+	// 	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+	// 	{1, 0, 0, 0, 1, 1, 0, 0, 0, 1},
+	// 	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+	// 	{1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+	// }
+
 	for !rl.WindowShouldClose() {
 		// Update phase
 		switch gameState {
@@ -21,14 +50,12 @@ main :: proc() {
 				gameState = .Playing
 			}
 		case .Playing:
-			input_playing_selection()
 			update_player()
 		case .Pause_Screen:
 			if rl.GetKeyPressed() == rl.KeyboardKey.ESCAPE {
 				when DEBUG {
 					rl.TraceLog(rl.TraceLogLevel.INFO, "Game State: Playing")
 				}
-				reset_game()
 				gameState = .Playing
 			}
 		case .Score_Page:
@@ -36,7 +63,6 @@ main :: proc() {
 				when DEBUG {
 					rl.TraceLog(rl.TraceLogLevel.INFO, "Game State: Start Screen")
 				}
-				reset_game()
 				gameState = .Start_Page
 			}
 		}
@@ -51,7 +77,7 @@ main :: proc() {
 		case .Start_Page:
 			draw_start_page()
 		case .Playing:
-			draw_game()
+			draw_game(level_map)
 		case .Pause_Screen:
 			draw_pause_screen()
 		case .Score_Page:
