@@ -1,11 +1,19 @@
 package main
 
 import "core:fmt"
+import "core:math"
 import rl "vendor:raylib"
 
-reset_game :: proc() {}
+reset_game :: proc() {
+	gameState := Game_State.Start_Page
+	player = {
+		x           = 4,
+		y           = 1,
+		orientation = 90,
+	}
+}
 
-input_playing_selection :: proc() {
+update_player :: proc() {
 	#partial switch rl.GetKeyPressed() {
 	// Overview states
 	case rl.KeyboardKey.ESCAPE:
@@ -16,10 +24,34 @@ input_playing_selection :: proc() {
 
 	// Player Movement
 	case PLAYER_LEFT:
+		player.orientation = math.mod(player.orientation + PLAYER_ORIENTATION_SPEED, 360.0)
+		when DEBUG {
+			rl.TraceLog(rl.TraceLogLevel.INFO, fmt.ctprintf("orientation: %d", player.orientation))
+		}
 	case PLAYER_RIGHT:
+		player.orientation = math.mod(player.orientation - PLAYER_ORIENTATION_SPEED, 360.0)
+		when DEBUG {
+			rl.TraceLog(rl.TraceLogLevel.INFO, fmt.ctprintf("orientation: %d", player.orientation))
+		}
 	case PLAYER_FORWARD:
+		// TODO: Fix the movement
+		player.x += int(PLAYER_FORWARD_SPEED * math.cos(player.orientation * math.RAD_PER_DEG))
+		player.y += int(PLAYER_FORWARD_SPEED * math.sin(player.orientation * math.RAD_PER_DEG))
+		when DEBUG {
+			rl.TraceLog(
+				rl.TraceLogLevel.INFO,
+				fmt.ctprintf("position x: %d - y: %d", player.x, player.y),
+			)
+		}
 	case PLAYER_BACKWARD:
+		// TODO: Fix the movement
+		player.x -= int(PLAYER_BACKWARD_SPEED * math.cos(player.orientation * math.RAD_PER_DEG))
+		player.y -= int(PLAYER_BACKWARD_SPEED * math.sin(player.orientation * math.RAD_PER_DEG))
+		when DEBUG {
+			rl.TraceLog(
+				rl.TraceLogLevel.INFO,
+				fmt.ctprintf("position x: %d - y: %d", player.x, player.y),
+			)
+		}
 	}
 }
-
-update_player :: proc() {}
