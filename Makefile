@@ -11,7 +11,8 @@ build:
 	odin build $(SRC) \
 		-out:$(BIN) \
 		-collection:project=. \
-		-extra-linker-flags:"-rpath @executable_path/"
+		-extra-linker-flags:"-rpath @executable_path/" \
+		-debug
 
 run: build
 	./$(BIN)

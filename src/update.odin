@@ -17,7 +17,7 @@ update_player :: proc() {
 	#partial switch rl.GetKeyPressed() {
 	// Overview states
 	case rl.KeyboardKey.ESCAPE:
-		when DEBUG {
+		when ODIN_DEBUG {
 			rl.TraceLog(rl.TraceLogLevel.INFO, "Game State: Pause Screen")
 		}
 		gameState = .Pause_Screen
@@ -25,19 +25,19 @@ update_player :: proc() {
 	// Player Movement
 	case PLAYER_LEFT:
 		player.orientation = math.mod(player.orientation + PLAYER_ORIENTATION_SPEED, 360.0)
-		when DEBUG {
+		when ODIN_DEBUG {
 			rl.TraceLog(rl.TraceLogLevel.INFO, fmt.ctprintf("orientation: %d", player.orientation))
 		}
 	case PLAYER_RIGHT:
 		player.orientation = math.mod(player.orientation - PLAYER_ORIENTATION_SPEED, 360.0)
-		when DEBUG {
+		when ODIN_DEBUG {
 			rl.TraceLog(rl.TraceLogLevel.INFO, fmt.ctprintf("orientation: %d", player.orientation))
 		}
 	case PLAYER_FORWARD:
 		// TODO: Fix the movement
-		player.x += int(PLAYER_FORWARD_SPEED * math.cos(player.orientation * math.RAD_PER_DEG))
-		player.y += int(PLAYER_FORWARD_SPEED * math.sin(player.orientation * math.RAD_PER_DEG))
-		when DEBUG {
+		player.x += PLAYER_FORWARD_SPEED * math.cos(player.orientation * math.RAD_PER_DEG)
+		player.y += PLAYER_FORWARD_SPEED * math.sin(player.orientation * math.RAD_PER_DEG)
+		when ODIN_DEBUG {
 			rl.TraceLog(
 				rl.TraceLogLevel.INFO,
 				fmt.ctprintf("position x: %d - y: %d", player.x, player.y),
@@ -45,9 +45,9 @@ update_player :: proc() {
 		}
 	case PLAYER_BACKWARD:
 		// TODO: Fix the movement
-		player.x -= int(PLAYER_BACKWARD_SPEED * math.cos(player.orientation * math.RAD_PER_DEG))
-		player.y -= int(PLAYER_BACKWARD_SPEED * math.sin(player.orientation * math.RAD_PER_DEG))
-		when DEBUG {
+		player.x -= PLAYER_BACKWARD_SPEED * math.cos(player.orientation * math.RAD_PER_DEG)
+		player.y -= PLAYER_BACKWARD_SPEED * math.sin(player.orientation * math.RAD_PER_DEG)
+		when ODIN_DEBUG {
 			rl.TraceLog(
 				rl.TraceLogLevel.INFO,
 				fmt.ctprintf("position x: %d - y: %d", player.x, player.y),

@@ -6,14 +6,18 @@ import rl "vendor:raylib"
 
 draw_game :: proc(level_map: [][]int) {
 	// Raycasting implementation
-	rayAngle := player.orientation - player.orientation / 2
+	rayAngle := player.orientation - PLAYER_FOV / 2
+	rayAngle += RAYCASTING_INCREMENT_ANGLE
+	rayAngle += RAYCASTING_INCREMENT_ANGLE
+	rayAngle += RAYCASTING_INCREMENT_ANGLE
+	rayAngle += RAYCASTING_INCREMENT_ANGLE
 
 	// TODO: Update to a DDA algorithm to find intersections on the grid
-	for width_line := 0; width_line < WINDOW_WIDTH; width_line += 1 {
+	for width_line in 0 ..< WINDOW_WIDTH {
 		// Create a ray
 		ray := Ray {
-			x = f32(player.x),
-			y = f32(player.y),
+			x = player.x,
+			y = player.y,
 		}
 
 		// Angles for ray to move at
@@ -29,10 +33,8 @@ draw_game :: proc(level_map: [][]int) {
 		}
 
 		// Dist to wall and wall height
-		dist_to_wall := math.sqrt(
-			math.pow(f32(player.x) - ray.x, 2) + math.pow(f32(player.y) - ray.y, 2),
-		)
-		wall_height := int(WINDOW_HEIGHT / dist_to_wall)
+		dist_to_wall := math.sqrt(math.pow(player.x - ray.x, 2) + math.pow(player.y - ray.y, 2))
+		wall_height := WINDOW_HEIGHT / dist_to_wall
 
 		// Draw the wall
 		rl.DrawLine(

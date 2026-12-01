@@ -1,5 +1,6 @@
 package main
 
+import "core:fmt"
 import rl "vendor:raylib"
 
 main :: proc() {
@@ -43,7 +44,7 @@ main :: proc() {
 		switch gameState {
 		case .Start_Page:
 			if rl.GetKeyPressed() == rl.KeyboardKey.ENTER {
-				when DEBUG {
+				when ODIN_DEBUG {
 					rl.TraceLog(rl.TraceLogLevel.INFO, "Game State: Playing")
 				}
 				reset_game()
@@ -53,14 +54,14 @@ main :: proc() {
 			update_player()
 		case .Pause_Screen:
 			if rl.GetKeyPressed() == rl.KeyboardKey.ESCAPE {
-				when DEBUG {
+				when ODIN_DEBUG {
 					rl.TraceLog(rl.TraceLogLevel.INFO, "Game State: Playing")
 				}
 				gameState = .Playing
 			}
 		case .Score_Page:
 			if rl.GetKeyPressed() == rl.KeyboardKey.ENTER {
-				when DEBUG {
+				when ODIN_DEBUG {
 					rl.TraceLog(rl.TraceLogLevel.INFO, "Game State: Start Screen")
 				}
 				gameState = .Start_Page

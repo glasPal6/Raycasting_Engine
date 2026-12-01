@@ -8,8 +8,8 @@ Game_State :: enum {
 }
 
 Player :: struct {
-	x:           int,
-	y:           int,
+	x:           f32,
+	y:           f32,
 	orientation: f32,
 	score:       int,
 }
@@ -22,8 +22,8 @@ Ray :: struct {
 // Package-level game state
 gameState := Game_State.Start_Page
 player := Player {
-	x           = 1,
-	y           = 9,
+	x           = 0,
+	y           = 0,
 	orientation = 0,
 	score       = 0,
 }
